@@ -12,3 +12,7 @@ No account, API key or database is needed.
 
 Run `node --test` with Node 22 or later to check the example, boundaries and invalid inputs.
 
+
+## Design reference
+
+[NBA Shot Profile Dashboard](https://github.com/fengmang/nba-shot-dashboard) informed the separate shooting metrics and comparison chart. This lab uses shot counts, so the chart shows a Wilson interval and a reference line.

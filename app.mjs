@@ -1,19 +1,36 @@
-import { summarize } from "./model.mjs";
-const form = document.querySelector("form");
-const result = document.querySelector("output");
+import { summarize } from './model.mjs';
+
+const form = document.querySelector('form');
+const score = document.querySelector('#score');
+const status = document.querySelector('#status');
+const pct = value => (value * 100).toFixed(1) + '%';
+
 function update(event) {
   event?.preventDefault();
   try {
-    const a = form.elements.first.valueAsNumber;
-    const b = form.elements.second.valueAsNumber;
-    const s = summarize(a,b);
-    const pct = x => (100*x).toFixed(1) + "%";
-    result.textContent = pct(s.rate) + " made · " + s.pointsPerShot.toFixed(2) +
-      " points per shot · 95% Wilson interval " + pct(s.low) + " to " + pct(s.high) +
-      ". Difference from the 50% reference: " + (100*s.rate-50).toFixed(1) + " percentage points.";
+    const { rate, pointsPerShot, low, high } = summarize(form.elements.first.valueAsNumber, form.elements.second.valueAsNumber);
+    const delta = rate * 100 - 50;
+    document.querySelector('#rate').textContent = pct(rate);
+    document.querySelector('#points').textContent = pointsPerShot.toFixed(2);
+    document.querySelector('#difference').textContent = (delta > 0 ? '+' : '') + delta.toFixed(1) + ' pp';
+    document.querySelector('#interval').textContent = pct(low) + ' to ' + pct(high);
+    Object.assign(document.querySelector('#window').style, { left: pct(low), width: pct(high - low) });
+    document.querySelector('#observed').style.left = pct(rate);
+    score.hidden = false;
+    status.textContent = '';
+    status.hidden = true;
   } catch (error) {
-    result.textContent = error.message;
+    score.hidden = true;
+    status.textContent = error.message;
+    status.hidden = false;
   }
 }
-form.addEventListener("submit", update);
+
+for (const example of document.querySelectorAll('[data-shots]')) {
+  example.addEventListener('click', () => {
+    [form.elements.first.value, form.elements.second.value] = example.dataset.shots.split(',');
+    update();
+  });
+}
+form.addEventListener('submit', update);
 update();

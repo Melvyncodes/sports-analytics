@@ -1,0 +1,30 @@
+* { box-sizing: border-box; }
+:root { color-scheme: dark; background: #151515; color: #f9f3ed; font: 1rem/1.5 system-ui, sans-serif; }
+body { margin: 0; }
+main { width: min(67rem, calc(100% - 2rem)); margin: auto; padding: 2.5rem 0; }
+header { padding: .65rem 0 1.1rem; border-block: 2px solid #fb9c51; }
+h1 { text-transform: uppercase; font: 800 clamp(2rem, 7vw, 4.7rem)/.96 "Arial Narrow", system-ui, sans-serif; letter-spacing: -.06em; margin: 0; }
+header p { margin: .65rem 0 0; color: #d2c3b7; }
+form { display: grid; grid-template-columns: 1fr 1fr auto; gap: .8rem; align-items: end; margin-top: 1.25rem; }
+label { display: grid; gap: .3rem; font-size: .9rem; min-width: 0; }
+input, button { font: inherit; color: inherit; border-radius: .22rem; padding: .62rem .75rem; max-width: 100%; }
+input { width: 100%; background: #222; border: 1px solid #826d60; }
+button { background: #fb9c51; color: #28190f; font-weight: 800; border: 1px solid transparent; cursor: pointer; }
+:focus-visible { outline: 2px solid #fb9c51; outline-offset: 3px; }
+.presets { color: #d2c3b7; font-size: .9rem; }
+.presets button { color: #f6d2b3; border-color: #826d60; background: #212121; font-size: .85rem; padding: .28rem .5rem; }
+dl { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .5rem; margin: 1rem 0; }
+dl div, .chart { background: #202020; border: 1px solid #55473e; padding: clamp(.65rem, 2.5vw, 1.5rem); }
+dt, .scale, .note { color: #d2c3b7; font-size: .86rem; }
+dd { margin: .2rem 0 0; color: #fbad72; font: 750 clamp(1.1rem, 4vw, 2.8rem)/1.15 ui-monospace, monospace; }
+.chart { border-top: 3px solid #fb9c51; }
+h2 { margin: 0; font-size: 1.15rem; }
+#interval { font-variant-numeric: tabular-nums; margin: .25rem 0 1rem; }
+.track { height: .8rem; background: #413830; margin: 1.25rem .45rem .5rem; position: relative; }
+.track span { position: absolute; height: 100%; background: #a95e32; }
+.track .reference, .track b { position: absolute; left: 50%; top: -50%; height: 200%; border-left: 2px dashed #f9f3ed; }
+.track b { width: .9rem; height: .9rem; top: -.05rem; transform: translateX(-50%); background: #ffd0a3; border: 2px solid #151515; border-radius: 50%; }
+.scale { display: flex; justify-content: space-between; gap: .5rem; }
+.note { margin: 1rem 0 0; }
+#status { color: #ffd0a3; }
+@media (max-width: 510px) { form { grid-template-columns: 1fr 1fr; } form button { grid-column: 1/-1; } }

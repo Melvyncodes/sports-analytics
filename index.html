@@ -1,14 +1,30 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Two-Point Shot Lab</title>
-<style>
-:root{font:18px/1.55 "Source Sans 3",system-ui,sans-serif;color:#183536;background:#f5f2e9}
-main{max-width:38rem;margin:8vh auto;padding:1.25rem}h1{font: bold clamp(2rem,8vw,4rem)/1.1 Georgia,serif}
-form{display:grid;gap:1rem;border-block:1px solid #748581;padding:1.5rem 0}
-input,button{font:inherit;padding:.5rem}label{display:grid;gap:.25rem}button{background:#184d48;color:white;border:0;cursor:pointer}
-output{display:block;padding:1rem 0;font-weight:bold}
-</style><main><h1>Two-Point Shot Lab</h1><p>Explore two-point shooting against a fixed 50% reference. The Wilson interval describes sampling uncertainty under independent shots with the same success chance. Real shots vary by player and defense.</p>
-<form><label>Shots made<input name="first" type="number" min="0" max="10000" required value="6"></label>
-<label>Shots attempted<input name="second" type="number" min="1" max="10000" required value="10"></label>
-<button>Calculate</button></form><output aria-live="polite"></output></main>
-<script type="module" src="./app.mjs"></script></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two-Point Shot Lab</title>
+  <link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header><h1>Two-Point Shot Lab</h1><p>Compare a shooting sample with a fixed 50% reference.</p></header>
+    <form>
+      <label>Shots made <input name="first" type="number" min="0" max="10000" value="6" required></label>
+      <label>Shots attempted <input name="second" type="number" min="1" max="10000" value="10" required></label>
+      <button>Analyze shots</button>
+    </form>
+    <p class="presets">Try a sample <button type="button" data-shots="6,10">6 / 10</button> <button type="button" data-shots="60,100">60 / 100</button></p>
+    <p id="status" role="status" hidden></p>
+    <section id="score" aria-label="Shooting results" hidden>
+      <dl><div><dt>Field-goal rate</dt><dd id="rate"></dd></div><div><dt>Points per shot</dt><dd id="points"></dd></div><div><dt>Versus 50%</dt><dd id="difference"></dd></div></dl>
+      <div class="chart">
+        <h2>95% Wilson interval</h2>
+        <p id="interval"></p>
+        <div class="track" aria-hidden="true"><span id="window"></span><i class="reference"></i><b id="observed"></b></div>
+        <div class="scale" aria-hidden="true"><span>0%</span><span>50% reference</span><span>100%</span></div>
+        <p class="note">The interval shows sampling uncertainty assuming independent shots with the same success chance.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
