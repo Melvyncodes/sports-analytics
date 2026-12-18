@@ -1,0 +1,44 @@
+{
+  "assignments": 64000,
+  "allocation_chi2": 0.20253125000000002,
+  "allocation_df": 2,
+  "allocation_p": 0.9036929575604195,
+  "arms": {
+    "No E-Mail": {
+      "n": 21306,
+      "purchases": 122,
+      "rate": 0.005726086548390125
+    },
+    "Womens E-Mail": {
+      "n": 21387,
+      "purchases": 189,
+      "rate": 0.008837144059475383
+    },
+    "Mens E-Mail": {
+      "n": 21307,
+      "purchases": 267,
+      "rate": 0.01253109306800582
+    }
+  },
+  "comparisons": {
+    "Womens E-Mail": {
+      "purchases_per_1000": 3.111057511085258,
+      "ci_per_1000": [
+        1.269221992797337,
+        4.98550726165471
+      ],
+      "p_value": 0.00015710512910668492,
+      "bonferroni_p": 0.00031421025821336984
+    },
+    "Mens E-Mail": {
+      "purchases_per_1000": 6.805006519615695,
+      "ci_per_1000": [
+        4.757913673858641,
+        8.910880974977422
+      ],
+      "p_value": 1.5232235005955584e-13,
+      "bonferroni_p": 3.046447001191117e-13
+    }
+  },
+  "input_sha256": "27bab8c5d3669f26ec08ebb50a0a78317542f29501156f2e2af6781fab4cd7e2"
+}

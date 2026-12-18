@@ -28,3 +28,12 @@ h2 { margin: 0; font-size: 1.15rem; }
 .note { margin: 1rem 0 0; }
 #status { color: #ffd0a3; }
 @media (max-width: 510px) { form { grid-template-columns: 1fr 1fr; } form button { grid-column: 1/-1; } }
+
+/* Keep the original shot tool; make the published case studies discoverable. */
+.portfolio{padding:1.2rem;margin-block:1.35rem;border:1px solid #d7dfd5;border-radius:1rem;background:#fffdf6;color:#1c3026}
+.portfolio h2{margin:.25rem 0 1rem}
+.portfolio .eyebrow{margin:0;color:#365e4c;letter-spacing:.1em;text-transform:uppercase;font-size:.76rem;font-weight:750}
+.portfolio ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.75rem}
+.portfolio li{background:#eff3ec;border-radius:.65rem;padding:.85rem;display:flex;flex-direction:column;gap:.35rem}
+.portfolio a{color:#194d3a;font-weight:750;text-underline-offset:.15em}
+.portfolio span{font-size:.9rem;color:#394e44}

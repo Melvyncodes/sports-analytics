@@ -1,0 +1,73 @@
+{
+  "cutoff": "2026-12-13",
+  "fixtures": 168,
+  "results": {
+    "home_wins": 90,
+    "draws": 56,
+    "away_wins": 22
+  },
+  "segments": [
+    {
+      "club_group": "Other clubs",
+      "venue": "Home",
+      "matches": 159,
+      "points": 309
+    },
+    {
+      "club_group": "Other clubs",
+      "venue": "Away",
+      "matches": 160,
+      "points": 119
+    },
+    {
+      "club_group": "Warri Wolves",
+      "venue": "Home",
+      "matches": 9,
+      "points": 17
+    },
+    {
+      "club_group": "Warri Wolves",
+      "venue": "Away",
+      "matches": 8,
+      "points": 3
+    }
+  ],
+  "reconciliation": {
+    "A": [
+      8,
+      0,
+      3,
+      5,
+      3,
+      10,
+      3
+    ],
+    "H": [
+      9,
+      5,
+      2,
+      2,
+      12,
+      8,
+      17
+    ],
+    "On pitch": [
+      17,
+      5,
+      5,
+      7,
+      15,
+      18,
+      20
+    ],
+    "Official": [
+      17,
+      5,
+      5,
+      7,
+      12,
+      18,
+      17
+    ]
+  }
+}
