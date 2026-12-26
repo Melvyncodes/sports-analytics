@@ -37,3 +37,13 @@ h2 { margin: 0; font-size: 1.15rem; }
 .portfolio li{background:#eff3ec;border-radius:.65rem;padding:.85rem;display:flex;flex-direction:column;gap:.35rem}
 .portfolio a{color:#194d3a;font-weight:750;text-underline-offset:.15em}
 .portfolio span{font-size:.9rem;color:#394e44}
+
+
+/* Keep shooting results in sync with edited samples */
+.track{isolation:isolate}#rate,#points,#difference,#interval{font-variant-numeric:tabular-nums}#score dl div{border-top:2px solid #c2845e}#status:not([hidden]){border-inline-start:3px solid #ffb584;padding-left:.8rem}@media(max-width:34rem){form,dl{grid-template-columns:1fr}.presets{flex-wrap:wrap}}
+:where(h1,h2,h3){text-wrap:balance}
+:where(button,summary,a,input,textarea,select):focus-visible{outline:3px solid currentColor;outline-offset:3px}
+:where(button,select,summary){cursor:pointer}
+:where(button:disabled,select:disabled){cursor:default}
+@media(max-width:40rem){main,fieldset,section,article,form,form>*{min-width:0}h1,h2,h3,p,li,dd{overflow-wrap:anywhere}input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px;max-width:100%}button,summary{min-height:44px}}
+@media(prefers-reduced-motion:no-preference){button:not(:disabled){transition:filter .16s ease,box-shadow .16s ease}button:not(:disabled):hover{filter:brightness(1.08);box-shadow:0 2px 7px #0002}}

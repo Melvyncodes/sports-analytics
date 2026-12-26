@@ -34,3 +34,8 @@ for (const example of document.querySelectorAll('[data-shots]')) {
 }
 form.addEventListener('submit', update);
 update();
+
+form.addEventListener('input',()=>{
+ if(form.matches(':valid'))update();
+ else{score.hidden=true;status.hidden=false;status.textContent='Enter whole shot counts and at least one attempt.';}
+});
